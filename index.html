@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A portfolio dashboard for delivery reliability and order data quality."><title>ShipLens | Delivery reliability</title><link rel="stylesheet" href="./style.css"></head>
+<body><div class="wrap">
+<header><div class="brand"><span aria-hidden="true">◈</span> SHIPLENS</div><div class="toplabel">OPERATIONS ANALYTICS</div></header>
+<main>
+<section class="hero"><div><p class="eyebrow">01 / DELIVERY RELIABILITY</p><h1>Where are orders<br>running late?</h1><p>Track delivery promises, compare cities, and find the routes that deserve a closer look.</p></div><div class="herobox"><span class="tag" id="source">SYNTHETIC DEMO</span><p id="dataset">Loading the sample dataset…</p><div class="actions"><label class="upload">Load a CSV<input id="file" type="file" accept=".csv,text/csv"></label><button id="demo" type="button">Reset demo</button></div><small>CSV files are processed on your device.</small></div></section>
+<p id="error" hidden role="alert"></p>
+<section aria-label="Dashboard filters" class="filters"><label>City<select id="city"></select></label><label>Delivery type<select id="mode"></select></label><label>Order month<select id="month"></select></label><button id="reset" type="button">Clear filters</button></section>
+<section class="cards" aria-label="Key metrics" aria-live="polite">
+<article><span>Orders</span><strong id="orders">–</strong><small>Unique usable orders</small></article>
+<article><span>On-time rate</span><strong id="ontime">–</strong><small id="eligible">Delivered with valid dates</small></article>
+<article><span>Late deliveries</span><strong id="late">–</strong><small id="laterate">After the promised time</small></article>
+<article><span>Cancellation rate</span><strong id="cancel">–</strong><small>Share of retained orders</small></article>
+</section>
+<section class="panels">
+<article class="panel"><p class="eyebrow">02 / COMPARE</p><h2>Late delivery rate by city</h2><p class="muted">Late orders ÷ delivered orders with both timestamps.</p><div id="cities"></div></article>
+<article class="panel"><p class="eyebrow">03 / INVESTIGATE</p><h2>Route watchlist</h2><p class="muted">Historical outliers by city and delivery type, not a prediction.</p><div class="threshold"><label>Late-rate threshold (%)<input id="threshold" type="number" value="20" min="0" max="100"></label><label>Minimum deliveries<input id="minimum" type="number" value="25" min="1" max="10000"></label></div><div id="watch"></div></article>
+</section>
+<section class="panel quality"><div><p class="eyebrow">04 / TRUST THE NUMBERS</p><h2>Data quality</h2><p class="muted">Checks cover the entire loaded file, before filters.</p></div><dl id="quality"></dl></section>
+</main><footer>ShipLens · Portfolio demo · Synthetic data is not evidence about any retailer.</footer></div>
+<script type="module" src="./ui.mjs"></script></body></html>
